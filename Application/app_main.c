@@ -1,5 +1,6 @@
 #include "app_main.h"
 #include "imu.h"
+#include "bh1750.h"
 #include "main.h"
 
 #include <stdio.h>
@@ -29,12 +30,24 @@ void app_main(void) {
     return;
   }
 
+  if (ls_init() != HAL_OK) {
+    printf("Error: light sensor initialization failed\r\n");
+    return;
+  }
+  HAL_Delay(25);
+
   while (1) {
     int16_t buf[3] = {0};
     if (imu_read_acceleration(buf) == HAL_OK) {
       printf("X: %d, Y: %d, Z: %d\r\n", buf[0], buf[1], buf[2]);
     } else {
       printf("Error: IMU acceleration communication failed\r\n");
+    }
+    uint16_t raw_light = 0;
+    if (ls_read_raw(&raw_light) == HAL_OK) {
+      printf("Light raw: %u\r\n", (unsigned int)raw_light);
+    } else {
+      printf("Error: light sensor communication failed\r\n");
     }
     HAL_Delay(100);
   }
