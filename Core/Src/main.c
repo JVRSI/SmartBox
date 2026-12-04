@@ -10,7 +10,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <stdio.h>
+#include "app_main.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -107,7 +107,7 @@ int main(void)
   MX_UART4_Init();
   MX_DFSDM1_Init();
   /* USER CODE BEGIN 2 */
-  printf("SmartBox initialized\r\n");
+  app_main();
 
   /* USER CODE END 2 */
 
@@ -117,8 +117,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    HAL_GPIO_TogglePin(LED_1_GPIO_Port, LED_1_Pin);
-    HAL_Delay(500);
   }
   /* USER CODE END 3 */
 }
