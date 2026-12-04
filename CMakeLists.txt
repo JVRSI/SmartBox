@@ -13,6 +13,6 @@ project(${CMAKE_PROJECT_NAME} LANGUAGES C ASM)
 
 add_executable(${CMAKE_PROJECT_NAME})
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE Application/app_main.c)
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE Application)
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE Application Core/Inc)
 add_subdirectory(cmake/stm32cubemx)
 target_link_libraries(${CMAKE_PROJECT_NAME} stm32cubemx)
