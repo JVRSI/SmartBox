@@ -1,0 +1,11 @@
+/build/
+.cache/
+.DS_Store
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+build.ninja
+*.elf
+*.map
