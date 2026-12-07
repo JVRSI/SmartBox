@@ -88,6 +88,9 @@ void Error_Handler(void);
 #define WIFI_AM_0_GPIO_Port GPIOC
 #define BTN_DOWN_Pin GPIO_PIN_9
 #define BTN_DOWN_GPIO_Port GPIOC
+#define IMU_INT1_Pin GPIO_PIN_12
+#define IMU_INT1_GPIO_Port GPIOA
+#define IMU_INT1_EXTI_IRQn EXTI15_10_IRQn
 #define WIFI_TX_Pin GPIO_PIN_10
 #define WIFI_TX_GPIO_Port GPIOC
 #define WIFI_RX_Pin GPIO_PIN_11
