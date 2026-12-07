@@ -90,3 +90,7 @@ HAL_StatusTypeDef imu_read_acceleration(int16_t *buf) {
 
     return status;
 }
+
+HAL_StatusTypeDef imu_enable_data_ready_interrupt(void) {
+    return imu_write_register(0x0D, 1);
+}

@@ -1,4 +1,8 @@
-#include "app_main.h"
+#ifndef ACQUISITION_H
+#define ACQUISITION_H
+
+#include <stdint.h>
+
 #define IMU_SAMPLE_RATE 60
 #define LS_SAMPLE_RATE 10
 #define WINDOW_DURATION_S 1
@@ -21,4 +25,8 @@ typedef struct
 
 }acquisition_window_t;
 
-void acquisition_collect(acquisition_window_t *window);
+
+HAL_StatusTypeDef acquisition_collect(void);
+extern volatile uint32_t imu_interrupt_count;
+
+#endif
