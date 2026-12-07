@@ -58,9 +58,15 @@ void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName);
 /* USER CODE BEGIN 4 */
 void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName)
 {
-   /* Run time stack overflow checking is performed if
-   configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2. This hook function is
-   called if a stack overflow is detected. */
+  /* Inspect the offending task and name in the debugger. */
+  volatile xTaskHandle overflow_task = xTask;
+  signed char * volatile overflow_task_name = pcTaskName;
+  (void)overflow_task;
+  (void)overflow_task_name;
+  __disable_irq();
+  for (;;) {
+    __NOP();
+  }
 }
 /* USER CODE END 4 */
 

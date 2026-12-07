@@ -2,6 +2,7 @@
 #include "imu.h"
 #include "bh1750.h"
 #include "main.h"
+#include "cmsis_os2.h"
 
 #include <stdio.h>
 
@@ -34,7 +35,7 @@ void app_main(void) {
     printf("Error: light sensor initialization failed\r\n");
     return;
   }
-  HAL_Delay(25);
+  osDelay(25);
 
   while (1) {
     int16_t buf[3] = {0};
@@ -49,6 +50,6 @@ void app_main(void) {
     } else {
       printf("Error: light sensor communication failed\r\n");
     }
-    HAL_Delay(100);
+    osDelay(100);
   }
 }

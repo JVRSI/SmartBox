@@ -118,7 +118,6 @@ int main(void)
   MX_UART4_Init();
   MX_DFSDM1_Init();
   /* USER CODE BEGIN 2 */
-  app_main();
 
   /* USER CODE END 2 */
 
@@ -646,10 +645,13 @@ int __io_getchar(void) {
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
-  /* Infinite loop */
+  app_main();
+
+  /* A return from app_main indicates a startup failure. */
   for(;;)
   {
-    osDelay(1);
+    printf("Error: application stopped\r\n");
+    osDelay(1000);
   }
   /* USER CODE END 5 */
 }
