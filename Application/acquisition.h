@@ -1,6 +1,6 @@
 #ifndef ACQUISITION_H
 #define ACQUISITION_H
-
+#include "stm32l4xx_hal_def.h"
 #include <stdint.h>
 
 #define IMU_SAMPLE_RATE 60
@@ -26,7 +26,9 @@ typedef struct
 }acquisition_window_t;
 
 
+HAL_StatusTypeDef acquisition_init(acquisition_window_t *window);
 HAL_StatusTypeDef acquisition_collect(void);
+
 extern volatile uint32_t imu_interrupt_count;
 
 #endif
