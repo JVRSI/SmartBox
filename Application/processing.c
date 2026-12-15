@@ -51,6 +51,7 @@ processing_result_t process_B(const acquisition_window_t *window) {
 
     for(int i = 0; i < window->IMU_Count; i++) {
         deviations[i] = acceleration_deviation(window->IMU_Samples[i]);
+        const float d = deviations[i];
         
         if (d > IMPACT_THRESHOLD) {
         result.impact_detected = true;

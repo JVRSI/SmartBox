@@ -25,6 +25,11 @@ Use CMake 3.22 or newer, Ninja, and the GNU Arm Embedded toolchain
 (`arm-none-eabi-gcc` on PATH). STM32CubeCLT 1.22.0 provides the tools used for
 verification, including GCC 14.3.1. Run from the project root.
 
+CMake downloads Arm CMSIS-DSP 1.16.2 on the first configure of each build
+directory. For an offline build, pass
+`-DFETCHCONTENT_SOURCE_DIR_CMSIS_DSP=/path/to/extracted/CMSIS-DSP-1.16.2`
+when configuring.
+
 ```sh
 cmake --preset Debug
 cmake --build --preset Debug
