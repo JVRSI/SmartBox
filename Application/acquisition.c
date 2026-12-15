@@ -5,6 +5,7 @@
 #include "stm32l4xx_hal_def.h"
 #include <stddef.h>
 #include "bh1750.h"
+#include "stm32l4xx_hal_gpio.h"
 
 static osThreadId_t imu_task_handle = NULL;
 static osEventFlagsId_t acquisition_events = NULL;
@@ -35,6 +36,17 @@ static void imu_task(void *argument) {
         );
 
         window->IMU_Count = 0;
+        int16_t dummy[3];
+
+        osThreadFlagsClear(IMU_DATA_READY);
+
+        if (HAL_GPIO_ReadPin(IMU_INT1_GPIO_Port, IMU_INT1_Pin) == GPIO_PIN_SET) {
+
+            if (imu_read_acceleration(dummy) != HAL_OK) {
+                osEventFlagsSet(acquisition_events, IMU_READY);
+                continue;
+            }
+        }
 
         // Collect measurements
         for (uint32_t i = 0; i < IMU_SAMPLE_COUNT; i++) {
@@ -122,9 +134,13 @@ HAL_StatusTypeDef acquisition_init(acquisition_window_t *window) {
     }
 
     light_task_handle = osThreadNew(light_task, window, &light_task_attributes);
-    if(light_task_handle == NULL) {
+    if (light_task_handle == NULL) {
+        osThreadTerminate(imu_task_handle);
+        imu_task_handle = NULL;
+
         osEventFlagsDelete(acquisition_events);
         acquisition_events = NULL;
+
         return HAL_ERROR;
     }
 
@@ -132,13 +148,13 @@ HAL_StatusTypeDef acquisition_init(acquisition_window_t *window) {
 }
 
 HAL_StatusTypeDef acquisition_collect(void) {
-    uint32_t flags = osEventFlagsSet(acquisition_events, IMU_START);
+    uint32_t flags = osEventFlagsSet(acquisition_events, IMU_START | LIGHT_START);
 
     if(flags & osFlagsError) {
         return HAL_ERROR;
     }
 
-    flags = osEventFlagsWait(acquisition_events, IMU_READY, osFlagsWaitAll, osWaitForever);
+    flags = osEventFlagsWait(acquisition_events, IMU_READY | LIGHT_READY, osFlagsWaitAll, osWaitForever);
 
     if(flags & osFlagsError) {
         return HAL_ERROR;
