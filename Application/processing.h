@@ -5,10 +5,11 @@
 #include <stdbool.h>
 
 typedef struct {
-    bool box_open;
     bool motion_detected;
     bool impact_detected;
-    int16_t peak_acceleration;
+    float peak_acceleration;
 } processing_result_t;
-
+processing_result_t process_A(const acquisition_window_t *window);
+processing_result_t process_B(const acquisition_window_t *window);
+bool process_light(const acquisition_window_t *window, bool previous_box_open);
 #endif
