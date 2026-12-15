@@ -1,6 +1,7 @@
 #include "processing.h"
 #include <math.h>
 #include <stdbool.h>
+#include "arm_math.h"
 
 // IMU
 #define ACC_SCALE        8192.0f
@@ -12,7 +13,7 @@
 #define CLOSED_THRESHOLD  10.0f
 
 #define RMS_BLOCK_SIZE 30
-#define RMS_THRESHOLD  0.010f
+#define RMS_THRESHOLD  0.020f
 
 static float acceleration_deviation(const int16_t sample[3]) {
     float ax = sample[0] / ACC_SCALE;
@@ -60,6 +61,16 @@ processing_result_t process_B(const acquisition_window_t *window) {
         if (d > result.peak_acceleration) {
             result.peak_acceleration = d;
         }
+    }
+    float rms1;
+    float rms2;
+
+    arm_rms_f32(deviations, RMS_BLOCK_SIZE, &rms1);
+    arm_rms_f32(&deviations[RMS_BLOCK_SIZE], RMS_BLOCK_SIZE, &rms2);
+    result.rms_acceleration = fmaxf(rms1, rms2);
+
+    if(rms1 > RMS_THRESHOLD || rms2 > RMS_THRESHOLD) {
+        result.motion_detected = true;
     }
 
     return result;

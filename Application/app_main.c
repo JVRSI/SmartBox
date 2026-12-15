@@ -4,6 +4,7 @@
 #include "bh1750.h"
 #include "main.h"
 #include "cmsis_os2.h"
+#include "processing.h"
 
 #include <stdio.h>
 
@@ -56,7 +57,7 @@ void app_main(void) {
     }
 
     osDelay(25);
-
+    bool box_open = false;
     while (1) {
       aw.ts = osKernelGetTickCount();
 
@@ -71,24 +72,27 @@ void app_main(void) {
           aw.LS_Count == LS_SAMPLE_COUNT) {
 
           printf("Acquisition successful\r\n");
+          processing_result_t result_A = process_A(&aw);
+          processing_result_t result_B = process_B(&aw);
+
+          box_open = process_light(&aw, box_open);
+          printf("Box: %s\r\n", box_open ? "OPEN" : "CLOSED");
+
+          printf("A: Motion=%d, Impact=%d, Peak=%ld mg\r\n",
+                result_A.motion_detected,
+                result_A.impact_detected,
+                (long)(result_A.peak_acceleration * 1000.0f));
+
+          printf("B: Motion=%d, Impact=%d, Peak=%ld mg\r\n",
+                result_B.motion_detected,
+                result_B.impact_detected,
+                (long)(result_B.peak_acceleration * 1000.0f));
+          printf("B: RMS=%ld mg\r\n",
+       (long)(result_B.rms_acceleration * 1000.0f));
 
       } else {
           printf("Acquisition incomplete\r\n");
       }
-
-      printf("IMU samples: %u, Light samples: %u\r\n",
-            (unsigned int)aw.IMU_Count,
-            (unsigned int)aw.LS_Count);
-      printf("First IMU: X=%d, Y=%d, Z=%d\r\n",
-       aw.IMU_Samples[0][0],
-       aw.IMU_Samples[0][1],
-       aw.IMU_Samples[0][2]);
-
-      printf("First light: %u\r\n",
-            (unsigned int)aw.LS_Samples[0]);
-
-      printf("Acquisition duration: %lu ms\r\n",
-            (unsigned long)(osKernelGetTickCount() - aw.ts));
       osDelay(5000);
   }
 }
