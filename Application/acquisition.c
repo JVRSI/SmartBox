@@ -51,14 +51,26 @@ static void imu_task(void *argument) {
         // Collect measurements
         for (uint32_t i = 0; i < IMU_SAMPLE_COUNT; i++) {
 
-            osThreadFlagsWait(
-                IMU_DATA_READY,
-                osFlagsWaitAll,
-                osWaitForever
-            );
+            uint32_t flags = 0;
 
-            HAL_StatusTypeDef status =
-                imu_read_acceleration(window->IMU_Samples[i]);
+            while (HAL_GPIO_ReadPin(IMU_INT1_GPIO_Port, IMU_INT1_Pin) == GPIO_PIN_RESET) {
+
+                flags = osThreadFlagsWait(
+                    IMU_DATA_READY,
+                    osFlagsWaitAny,
+                    50
+                );
+
+                if (flags & osFlagsError) {
+                    break;
+                }
+            }
+
+            if (flags & osFlagsError) {
+                break;
+            }
+
+            HAL_StatusTypeDef status = imu_read_acceleration(window->IMU_Samples[i]);
 
             if (status == HAL_OK) {
                 window->IMU_Count++;
