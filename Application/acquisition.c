@@ -4,6 +4,7 @@
 #include "cmsis_os2.h"
 #include "stm32l4xx_hal_def.h"
 #include <stddef.h>
+#include "bh1750.h"
 
 static osThreadId_t imu_task_handle = NULL;
 static osEventFlagsId_t acquisition_events = NULL;
@@ -57,6 +58,39 @@ static void imu_task(void *argument) {
         osEventFlagsSet(acquisition_events, IMU_READY);
     }
 }
+static void light_task(void *argument) {
+    acquisition_window_t *window = argument;
+
+    while (1) {
+        // Wait for LIGHT_START
+        osEventFlagsWait(
+            acquisition_events,
+            LIGHT_START,
+            osFlagsWaitAll,
+            osWaitForever
+        );
+
+        window->LS_Count = 0;
+
+        uint32_t next_tick = osKernelGetTickCount();
+
+        for (uint32_t i = 0; i < LS_SAMPLE_COUNT; i++) {
+
+            // Read light measurement
+            HAL_StatusTypeDef status = ls_read_raw(window->LS_Samples[i]);
+            
+            if (status == HAL_OK) {
+                window->LS_Count++;
+            } else {
+                break;
+            }
+            // Wait until the next sampling instant
+            osDelayUntil(100);
+        }
+
+        // Signal LIGHT_READY
+    }
+}
 static const osThreadAttr_t imu_task_attributes = {
     .name = "imuTask",
     .priority = osPriorityAboveNormal,
@@ -94,3 +128,4 @@ HAL_StatusTypeDef acquisition_collect(void) {
     }
     return HAL_OK;
 }
+
