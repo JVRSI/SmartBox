@@ -8,6 +8,7 @@
 
 static osThreadId_t imu_task_handle = NULL;
 static osEventFlagsId_t acquisition_events = NULL;
+static osThreadId_t light_task_handle = NULL;
 
 #define IMU_DATA_READY (1U << 0)
 volatile uint32_t imu_interrupt_count = 0;
@@ -77,7 +78,7 @@ static void light_task(void *argument) {
         for (uint32_t i = 0; i < LS_SAMPLE_COUNT; i++) {
 
             // Read light measurement
-            HAL_StatusTypeDef status = ls_read_raw(window->LS_Samples[i]);
+            HAL_StatusTypeDef status = ls_read_raw(&window->LS_Samples[i]);
             
             if (status == HAL_OK) {
                 window->LS_Count++;
@@ -85,15 +86,24 @@ static void light_task(void *argument) {
                 break;
             }
             // Wait until the next sampling instant
-            osDelayUntil(100);
+            if (i + 1 < LS_SAMPLE_COUNT) {
+                next_tick += 100;
+                osDelayUntil(next_tick);
+            }
         }
 
         // Signal LIGHT_READY
+        osEventFlagsSet(acquisition_events, LIGHT_READY);
     }
 }
 static const osThreadAttr_t imu_task_attributes = {
     .name = "imuTask",
     .priority = osPriorityAboveNormal,
+    .stack_size = 512
+};
+static const osThreadAttr_t light_task_attributes = {
+    .name = "lightTask",
+    .priority = osPriorityNormal,
     .stack_size = 512
 };
 
@@ -106,6 +116,13 @@ HAL_StatusTypeDef acquisition_init(acquisition_window_t *window) {
 
     imu_task_handle = osThreadNew(imu_task, window, &imu_task_attributes);
     if(imu_task_handle == NULL) {
+        osEventFlagsDelete(acquisition_events);
+        acquisition_events = NULL;
+        return HAL_ERROR;
+    }
+
+    light_task_handle = osThreadNew(light_task, window, &light_task_attributes);
+    if(light_task_handle == NULL) {
         osEventFlagsDelete(acquisition_events);
         acquisition_events = NULL;
         return HAL_ERROR;
