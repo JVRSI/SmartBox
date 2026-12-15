@@ -124,7 +124,7 @@ static void verify_imu_interrupt(void) {
   }
 }
 #endif
-
+static acquisition_window_t aw = {0};
 void app_main(void) {
   HAL_GPIO_WritePin(IMU_CS_GPIO_Port, IMU_CS_Pin, GPIO_PIN_SET);
   printf("SmartBox initialized\r\n");
@@ -144,6 +144,11 @@ void app_main(void) {
   printf("IMU identified: 0x%02X\r\n", (unsigned int)who_am_i);
   if (imu_init() != HAL_OK) {
     printf("Error: IMU initialization failed\r\n");
+    return;
+  }
+
+  if(acquisition_init(&aw) != HAL_OK) {
+    printf("Error: acquisition init failed\r\n");
     return;
   }
 
