@@ -58,6 +58,37 @@ void app_main(void) {
     osDelay(25);
 
     while (1) {
-        // Acquisition and processing
-    }
+      aw.ts = osKernelGetTickCount();
+
+      HAL_StatusTypeDef status = acquisition_collect();
+
+      if (status != HAL_OK) {
+          printf("Acquisition synchronization failed\r\n");
+          return;
+      }
+
+      if (aw.IMU_Count == IMU_SAMPLE_COUNT &&
+          aw.LS_Count == LS_SAMPLE_COUNT) {
+
+          printf("Acquisition successful\r\n");
+
+      } else {
+          printf("Acquisition incomplete\r\n");
+      }
+
+      printf("IMU samples: %u, Light samples: %u\r\n",
+            (unsigned int)aw.IMU_Count,
+            (unsigned int)aw.LS_Count);
+      printf("First IMU: X=%d, Y=%d, Z=%d\r\n",
+       aw.IMU_Samples[0][0],
+       aw.IMU_Samples[0][1],
+       aw.IMU_Samples[0][2]);
+
+      printf("First light: %u\r\n",
+            (unsigned int)aw.LS_Samples[0]);
+
+      printf("Acquisition duration: %lu ms\r\n",
+            (unsigned long)(osKernelGetTickCount() - aw.ts));
+      osDelay(5000);
+  }
 }

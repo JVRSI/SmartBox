@@ -1,6 +1,6 @@
 #ifndef ACQUISITION_H
 #define ACQUISITION_H
-#include "stm32l4xx_hal_def.h"
+#include "stm32l4xx_hal.h"
 #include <stdint.h>
 
 #define IMU_SAMPLE_RATE 60
