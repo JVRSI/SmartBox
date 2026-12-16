@@ -12,7 +12,13 @@
 #define IMU_EXPECTED_ID 0x71
 
 static acquisition_window_t aw = {0};
+static void profiling_init(void) {
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
 
+    DWT->CYCCNT = 0;
+
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+}
 void app_main(void) {
 
     HAL_GPIO_WritePin(IMU_CS_GPIO_Port,
@@ -57,6 +63,8 @@ void app_main(void) {
     }
 
     osDelay(25);
+
+    profiling_init();
     bool box_open = false;
     while (1) {
       aw.ts = osKernelGetTickCount();
@@ -72,8 +80,20 @@ void app_main(void) {
           aw.LS_Count == LS_SAMPLE_COUNT) {
 
           printf("Acquisition successful\r\n");
+          uint32_t primask = __get_PRIMASK();
+          __disable_irq();
+
+          // Algorithm A
+          uint32_t cycles_a = DWT->CYCCNT;
           processing_result_t result_A = process_A(&aw);
+          cycles_a = DWT->CYCCNT - cycles_a;
+
+          // Algorithm B
+          uint32_t cycles_b = DWT->CYCCNT;
           processing_result_t result_B = process_B(&aw);
+          cycles_b = DWT->CYCCNT - cycles_b;
+
+          __set_PRIMASK(primask);
 
           box_open = process_light(&aw, box_open);
           printf("Box: %s\r\n", box_open ? "OPEN" : "CLOSED");
@@ -87,8 +107,9 @@ void app_main(void) {
                 result_B.motion_detected,
                 result_B.impact_detected,
                 (long)(result_B.peak_acceleration * 1000.0f));
-          printf("B: RMS=%ld mg\r\n",
-       (long)(result_B.rms_acceleration * 1000.0f));
+          printf("B: RMS=%ld mg\r\n", (long)(result_B.rms_acceleration * 1000.0f));
+          printf("A: %lu cycles\r\n", (unsigned long)cycles_a);
+          printf("B: %lu cycles\r\n", (unsigned long)cycles_b);
 
       } else {
           printf("Acquisition incomplete\r\n");
