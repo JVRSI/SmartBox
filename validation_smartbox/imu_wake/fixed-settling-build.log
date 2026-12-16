@@ -1,0 +1,11 @@
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/johannessigmund/programming/Semester_5/Embedded Systems/Project/SmartBox/build/imu-wake-trace/build/Release
+[1/3] Building C object CMakeFiles/SmartBox.dir/Application/acquisition.c.obj
+[2/3] Building C object CMakeFiles/SmartBox.dir/Application/app_main.c.obj
+[3/3] Linking C executable SmartBox.elf
+/opt/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: warning: SmartBox.elf has a LOAD segment with RWX permissions
+Memory region         Used Size  Region Size  %age Used
+             RAM:       23568 B        96 KB     23.97%
+            RAM2:           0 B        32 KB      0.00%
+           FLASH:       35352 B         1 MB      3.37%
