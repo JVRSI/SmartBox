@@ -105,17 +105,15 @@ void app_main(void) {
       __set_PRIMASK(primask);
 
       box_open = process_light(&aw, box_open);
-      actuate(box_open, result_B);
+      actuate(box_open, result_A);
       printf("Box: %s\r\n", box_open ? "OPEN" : "CLOSED");
 
-      printf("A: Motion=%d, Impact=%d, Peak=%ld mg\r\n", result_A.motion_detected, result_A.impact_detected,
-             (long)(result_A.peak_acceleration * 1000.0f));
+      printf("A: Motion=%d, Impact=%d, Peak=%ld mg, %lu cycles\r\n", result_A.motion_detected, result_A.impact_detected,
+             (long)(result_A.peak_acceleration * 1000.0f), (unsigned long)cycles_a);
 
-      printf("B: Motion=%d, Impact=%d, Peak=%ld mg\r\n", result_B.motion_detected, result_B.impact_detected,
-             (long)(result_B.peak_acceleration * 1000.0f));
-      printf("B: RMS=%ld mg\r\n", (long)(result_B.rms_acceleration * 1000.0f));
-      printf("A: %lu cycles\r\n", (unsigned long)cycles_a);
-      printf("B: %lu cycles\r\n", (unsigned long)cycles_b);
+      printf("B: Motion=%d, Impact=%d, Peak=%ld mg, RMS=%ld mg, %lu cycles\r\n", result_B.motion_detected,
+             result_B.impact_detected, (long)(result_B.peak_acceleration * 1000.0f),
+             (long)(result_B.rms_acceleration * 1000.0f), (unsigned long)cycles_b);
 
     } else {
       printf("Acquisition incomplete\r\n");

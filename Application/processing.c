@@ -5,7 +5,7 @@
 
 // IMU
 #define ACC_SCALE        8192.0f
-#define MOTION_THRESHOLD 0.025f
+#define MOTION_THRESHOLD 0.015f
 #define IMPACT_THRESHOLD 0.20f
 // Light
 #define LIGHT_SCALE       1.2f
@@ -13,7 +13,7 @@
 #define CLOSED_THRESHOLD  10.0f
 
 #define RMS_BLOCK_SIZE 30
-#define RMS_THRESHOLD  0.020f
+#define RMS_THRESHOLD  0.010f
 
 static float acceleration_deviation(const int16_t sample[3]) {
     float ax = sample[0] / ACC_SCALE;
