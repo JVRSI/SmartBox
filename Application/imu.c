@@ -94,3 +94,10 @@ HAL_StatusTypeDef imu_read_acceleration(int16_t *buf) {
 HAL_StatusTypeDef imu_enable_data_ready_interrupt(void) {
     return imu_write_register(0x0D, 1);
 }
+HAL_StatusTypeDef imu_power_down(void) {
+    return imu_write_register(0x10, 0x00);
+}
+
+HAL_StatusTypeDef imu_wake_up(void) {
+    return imu_write_register(0x10, 0x05);
+}

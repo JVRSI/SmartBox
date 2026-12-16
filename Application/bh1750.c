@@ -21,5 +21,5 @@ HAL_StatusTypeDef ls_read_raw(uint16_t *raw_light) {
     return status;
 }
 HAL_StatusTypeDef ls_power_down(void) {
-    ls_send_command(0x00);
+    return ls_send_command(0x00);
 }

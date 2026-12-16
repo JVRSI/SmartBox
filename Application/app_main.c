@@ -129,10 +129,18 @@ void app_main(void) {
       } else {
           printf("Acquisition incomplete\r\n");
       }
+      
+      if (ls_power_down() != HAL_OK) {
+        printf("Light sensor power down failed\r\n");
+        return;
+      }
       HAL_SuspendTick();
-
       osDelay(5000);
-
       HAL_ResumeTick();
+      if (ls_init() != HAL_OK) {
+        printf("Light sensor restart failed\r\n");
+        return;
+      }
+      osDelay(30);
   }
 }
