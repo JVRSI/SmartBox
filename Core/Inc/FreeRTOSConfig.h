@@ -167,6 +167,12 @@ standard names. */
 /* USER CODE BEGIN Defines */
 /* Section where parameter definitions can be added (for instance, to override default ones in FreeRTOS.h) */
 #define configUSE_TICKLESS_IDLE 1
+
+#if (configUSE_TICKLESS_IDLE == 1)
+/* Use the handler in stm32l4xx_it.c so FreeRTOS can read COUNTFLAG on wake. */
+#undef USE_CUSTOM_SYSTICK_HANDLER_IMPLEMENTATION
+#define USE_CUSTOM_SYSTICK_HANDLER_IMPLEMENTATION 1
+#endif
 /* USER CODE END Defines */
 
 #endif /* FREERTOS_CONFIG_H */

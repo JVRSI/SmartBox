@@ -22,6 +22,8 @@
 #include "stm32l4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "FreeRTOS.h"
+#include "task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -233,5 +235,17 @@ void TIM6_DAC_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+#if (configUSE_TICKLESS_IDLE == 1)
+extern void xPortSysTickHandler(void);
+
+void SysTick_Handler(void)
+{
+  /* Leave COUNTFLAG set for vPortSuppressTicksAndSleep() to read after wake. */
+  if (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED)
+  {
+    xPortSysTickHandler();
+  }
+}
+#endif
 
 /* USER CODE END 1 */

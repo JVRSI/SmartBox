@@ -5,6 +5,7 @@
 #include "main.h"
 #include "cmsis_os2.h"
 #include "processing.h"
+#include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_gpio.h"
 
 #include <stdio.h>
@@ -128,6 +129,10 @@ void app_main(void) {
       } else {
           printf("Acquisition incomplete\r\n");
       }
+      HAL_SuspendTick();
+
       osDelay(5000);
+
+      HAL_ResumeTick();
   }
 }
