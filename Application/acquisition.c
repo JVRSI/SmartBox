@@ -7,6 +7,9 @@
 #include "bh1750.h"
 #include "stm32l4xx_hal_gpio.h"
 
+#define IMU_DRDY_TIMEOUT_TICKS 50U
+#define LS_SAMPLE_PERIOD_TICKS 100U
+
 static osThreadId_t imu_task_handle = NULL;
 static osEventFlagsId_t acquisition_events = NULL;
 static osThreadId_t light_task_handle = NULL;
@@ -58,7 +61,7 @@ static void imu_task(void *argument) {
                 flags = osThreadFlagsWait(
                     IMU_DATA_READY,
                     osFlagsWaitAny,
-                    50
+                    IMU_DRDY_TIMEOUT_TICKS
                 );
 
                 if (flags & osFlagsError) {
@@ -111,7 +114,7 @@ static void light_task(void *argument) {
             }
             // Wait until the next sampling instant
             if (i + 1 < LS_SAMPLE_COUNT) {
-                next_tick += 100;
+                next_tick += LS_SAMPLE_PERIOD_TICKS;
                 osDelayUntil(next_tick);
             }
         }
