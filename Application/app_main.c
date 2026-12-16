@@ -5,6 +5,7 @@
 #include "main.h"
 #include "cmsis_os2.h"
 #include "processing.h"
+#include "stm32l4xx_hal_gpio.h"
 
 #include <stdio.h>
 
@@ -18,6 +19,18 @@ static void profiling_init(void) {
     DWT->CYCCNT = 0;
 
     DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+}
+static void actuate(bool box_open, processing_result_t result) {
+  if(box_open) {
+    HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_SET);
+  } else {
+    HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+  }
+  if(result.motion_detected || result.impact_detected) {
+    HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin, GPIO_PIN_SET);
+  } else {
+    HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin, GPIO_PIN_RESET);
+  }
 }
 void app_main(void) {
 
@@ -96,6 +109,7 @@ void app_main(void) {
           __set_PRIMASK(primask);
 
           box_open = process_light(&aw, box_open);
+          actuate(box_open, result_B);
           printf("Box: %s\r\n", box_open ? "OPEN" : "CLOSED");
 
           printf("A: Motion=%d, Impact=%d, Peak=%ld mg\r\n",
