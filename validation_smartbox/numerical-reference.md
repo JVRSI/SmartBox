@@ -13,7 +13,7 @@
 
 ## Independent final-threshold validation
 
-The test used 35 operator-confirmed post-wake windows with full sample counts. It included 20 stationary windows across four orientations, 10 gentle-motion windows and five taps. A tap is a positive motion and impact label. [Independent confusion matrices](datasets/04-final-thresholds/independent_metrics.csv) · [Window data](datasets/04-final-thresholds/fresh_windows.csv)
+The independent algorithm test used the instrumented 5,000-tick sleep configuration and 35 operator-confirmed post-wake windows with full sample counts. It included 20 stationary windows across four orientations, 10 gentle-motion windows and five taps. A tap is a positive motion and impact label. [Independent confusion matrices](datasets/04-final-thresholds/independent_metrics.csv) · [Window data](datasets/04-final-thresholds/fresh_windows.csv)
 
 | Decision | TP | FP | TN | FN | Accuracy | Sensitivity | Specificity |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,6 +46,8 @@ The sleep sweep measured 20 complete stationary post-wake cycles per setting. Ac
 | **4,000** | **1.0097 / 3.9829 / 4.9925** | **40.386 / 0.060** | **40.446** | **20.22%** | **8.10** | **0/20 / 0/20** |
 | 3,000 | 1.0097 / 2.9873 / 3.9970 | 40.389 / 0.045 | 40.434 | 25.26% | 10.12 | 20/20 / 20/20 |
 | 2,000 | 1.0091 / 1.9924 / 3.0020 | 40.365 / 0.030 | 40.395 | 33.62% | 13.46 | 19/20 / 20/20 |
+
+The 4,000-tick median cycle energy of 40.446 mJ includes both algorithm calls. Estimating an otherwise identical cycle with only one call gives **40.4424 mJ for A** after subtracting B’s 3.498 µJ, and **40.4428 mJ for B** after subtracting A’s 3.119 µJ. The estimated B-minus-A difference is **0.379 µJ per cycle**. This assumes the same 40 mW active power and unchanged acquisition, actuation, logging and sleep. The phase split has approximately 1 ms RTOS tick resolution, equivalent to 40 µJ at 40 mW. The DWT resolves individual calls, while a single-algorithm complete cycle was not measured.
 
 All 80 acquisitions had full sample counts, zero stationary impact flags, and confirmed tickless-idle activity during sleep. The uninstrumented 4,000-tick image completed five verified cycles at a 4.992 s median host period. Per-call energy above is already inside the active phase. The energy totals are power-model estimates. [Production verification](datasets/05-sleep-duration/final-production/verified.json)
 

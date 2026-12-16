@@ -4,17 +4,16 @@ SmartBox is an ETH Embedded Systems project that detects whether a box is open a
 
 ## Hardware and wiring
 
-Mount the PBL Shield on the Nucleo and connect the BH1750 to the shield-accessible I²C bus. Keep the light sensor facing into the box, where closing the lid blocks ambient light.
+The BH1750 module is connected with four jumper wires to the Nucleo Morpho headers, as recorded for the assembled box. Keep the light sensor facing into the box.
 
-| BH1750 module | NUCLEO-L476RG connection |
-|---|---|
-| VCC | 3.3 V |
-| GND | Common ground |
-| SCL | PB8 / Arduino D15, I²C1 SCL |
-| SDA | PB9 / Arduino D14, I²C1 SDA |
-| ADDR | Low (GND), for the 7-bit address `0x23` |
+| Wire | Signal | NUCLEO-L476RG connection |
+|---|---|---|
+| Black | GND | CN7 pin 20 |
+| Red | Module VCC, 5 V | CN7 pin 18 |
+| White | SDA, PB9 | CN10 pin 5, I²C1 SDA |
+| Yellow | SCL, PB8 | CN10 pin 3, I²C1 SCL |
 
-Use 3.3 V I²C pull-ups on SCL and SDA through the module or the bus wiring. The firmware configures the MCU pins as open-drain with their internal pulls disabled. [Nucleo-64 connector map](https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo%20-64-boards-mb1136-stmicroelectronics.pdf#page=53) · [BH1750FVI datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6165/bh1750fvi-e.pdf)
+The firmware uses the 7-bit BH1750 address `0x23`. The module's ADDR connection and the voltage of its I²C pull-ups have not been identified. The MCU pins are open-drain with internal pulls disabled. The Morpho pin assignments match the NUCLEO-L476RG connector map. [ST Nucleo-64 user manual](https://www.st.com.cn/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf#page=62)
 
 The onboard IMU uses SPI2 mode 0 at 5 MHz via PB13 (SCK), PB14 (MISO), PC3 (MOSI) and active-low PB12 (chip select). Its INT1 data-ready line connects to PA12. The accelerometer runs at 60 Hz in high-performance mode with a ±4 g range. Its calibrated offsets are specific to the tested shield and are stored in [imu_calibration.h](Application/imu_calibration.h).
 
