@@ -88,14 +88,11 @@ HAL_StatusTypeDef imu_init(void) {
     return status;
   }
 
-  // AN5845 §4.3.1: keep INT1 masked until the accelerometer filter settles.
-  // Leave the latched data-ready mode used by the acquisition task intact.
   status = imu_write_register(IMU_CTRL4, ctrl4 | IMU_DRDY_MASK);
   if (status != HAL_OK) {
     return status;
   }
 
-  // AN5845 requires at least 300 us in power-down before selecting an HP ODR.
   HAL_Delay(1);
   return imu_wake_up();
 }
@@ -121,8 +118,6 @@ HAL_StatusTypeDef imu_enable_data_ready_interrupt(void) { return imu_write_regis
 HAL_StatusTypeDef imu_power_down(void) { return imu_write_register(IMU_CTRL1, IMU_XL_POWER_DOWN); }
 
 HAL_StatusTypeDef imu_wake_up(void) {
-  // Called after the power-down dwell (1 ms at init, 5 seconds in production).
-  // Drain the previously latched output before enabling fresh, masked DRDY.
   int16_t stale[3];
   HAL_StatusTypeDef status = imu_read_acceleration(stale);
   if (status != HAL_OK) {
