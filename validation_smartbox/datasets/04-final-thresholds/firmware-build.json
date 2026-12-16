@@ -1,0 +1,9 @@
+{
+  "head": "2f57e3591a71ca3d943df5a5883edd9a12ef606b",
+  "configuration": "Release",
+  "image_sha256": {
+    "production.elf": "e11cbdd4581e2fb8e2844932c3dbdc74acc7c1d755c1f4d8c3ab84ade97bdfa1",
+    "post_wake_trace.elf": "7ee23773ba78ba1d68d214a13905e05a0475d5de108aad60091f1da84558fa02"
+  },
+  "working_tree_processing_sha256": "bd3c42aec79399e486c6a682e2c76006effea57d33429dd506b31f22aba9c075"
+}

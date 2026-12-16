@@ -1,0 +1,5 @@
+configured_ticks,cold_peak_mg,cold_max_rms_mg,warm_windows,a_motion,b_motion,warm_peak_min_mg,warm_peak_median_mg,warm_peak_max_mg,warm_rms_min_mg,warm_rms_median_mg,warm_rms_max_mg,min_guaranteed_samples_over_10mg
+5000,18,12,20,0,0,10,10.0,13,5,6.0,6,0
+4000,16,11,20,0,0,12,13.0,13,6,7.0,7,0
+3000,16,12,20,20,20,22,23.0,24,14,14.0,15,6
+2000,17,12,20,19,20,14,16.0,18,12,13.0,13,8

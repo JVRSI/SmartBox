@@ -1,0 +1,9 @@
+test,scenario,scenario_valid_number,attempted_utc,gt_open,gt_motion,gt_impact,action_confirmed,operator_note,status,imu_count,light_count,detected_open,a_motion,a_impact,b_motion,b_impact,peak_mg,a_peak_mg,b_peak_mg,max_block_rms_mg,a_cycles,b_cycles,acquisition_ms,session_start_utc,session_finish_utc,host_acquisition_ms,sleep_ms,host_sleep_ms,period_ms,host_period_ms,after_observed_wake,challenge_phase,cue_delay_ms,challenge_motion,challenge_confirmed
+1,production,,,,,,,,complete,,,0,0,0,0,0,17,17,17,13,6242,6997,,,2026-12-16T10:44:49.728+00:00,,,,,5991.074,,,,,
+2,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:44:55.719+00:00,,,,,5990.993,,,,,
+3,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:01.710+00:00,,,,,5991.15,,,,,
+4,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:07.701+00:00,,,,,5990.909,,,,,
+5,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:13.692+00:00,,,,,5991.019,,,,,
+6,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:19.683+00:00,,,,,5991.104,,,,,
+7,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:25.674+00:00,,,,,5988.968,,,,,
+8,production,,,,,,,,complete,,,0,0,0,0,0,8,8,8,6,6242,6997,,,2026-12-16T10:45:31.663+00:00,,,,,5990.034,,,,,

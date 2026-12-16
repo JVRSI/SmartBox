@@ -1,0 +1,12 @@
+dataset,scope,decision,setting,bound,windows,tp,fp,tn,fn,accuracy_pct,sensitivity_pct,specificity_pct
+independent,all,a_motion,old,exact_on_device,35,9,0,20,6,82.85714285714286,60.0,100.0
+independent,all,a_motion,new,exact_on_device,35,14,0,20,1,97.14285714285714,93.33333333333333,100.0
+independent,stationary_and_gentle_motion,a_motion,old,exact_on_device,30,4,0,20,6,80.0,40.0,100.0
+independent,stationary_and_gentle_motion,a_motion,new,exact_on_device,30,9,0,20,1,96.66666666666667,90.0,100.0
+independent,all,a_impact,same,exact_on_device,35,5,0,30,0,100.0,100.0,100.0
+independent,all,b_motion,old,exact_on_device,35,7,0,20,8,77.14285714285714,46.666666666666664,100.0
+independent,all,b_motion,new,exact_on_device,35,11,0,20,4,88.57142857142857,73.33333333333333,100.0
+independent,stationary_and_gentle_motion,b_motion,old,exact_on_device,30,2,0,20,8,73.33333333333333,20.0,100.0
+independent,stationary_and_gentle_motion,b_motion,new,exact_on_device,30,6,0,20,4,86.66666666666667,60.0,100.0
+independent,all,b_impact,same,exact_on_device,35,5,0,30,0,100.0,100.0,100.0
+independent,all,box_open,same,exact_on_device,35,7,0,28,0,100.0,100.0,100.0

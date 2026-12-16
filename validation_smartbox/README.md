@@ -1,45 +1,25 @@
-# SmartBox controlled validation
+# SmartBox experimental evidence
 
-The Terminal session runs one acquisition after each readiness confirmation.
-Keep the room lighting, box placement, and sensor orientation consistent where
-the scenario permits. Fix the lid position before the countdown. The spoken
-countdown precedes the start chime. A short tick marks the end of acquisition.
-Answer the physical-action prompt from observation. If an action fell outside
-the interval, answer no and record the actual condition and timing. The attempt
-remains in the CSV and the same scenario repeats until it has five valid windows.
+The submission datasets are grouped by experiment under [datasets](datasets). Primary CSVs and confirmation records are readable directly. Each `evidence.tar.gz` preserves the source CSVs, raw UART bytes, timestamp sidecars and applicable flash logs or source snapshots. The [archive manifest](datasets/manifest.json) lists file counts, SHA-256 checksums and the original local directories. Images and build logs are excluded from the archives. The original captures remain in the local, Git-ignored run directories.
 
-The first six conditions cover each combination of open or closed with rest,
-continuous gentle motion, and a gentle fingertip tap. The last five windows
-use a brief subtle nudge with the lid closed. The tap is positive ground truth
-for both motion and impact. The light decision is the final hysteretic box
-state in each window. Place the computer away from the sensors and use room
-lighting that reflects the intended use.
+| Dataset | What the experiment establishes |
+|---|---|
+| [01 Original validation](datasets/01-original-validation) | Seven operator-confirmed scenarios, five complete windows each, with the pre-calibration IMU and original motion thresholds. The production sleep check exposed stationary motion flags after restart. The sleep-phase and acquisition-phase challenges separate sampling coverage from classifier decisions. |
+| [02 IMU wake and calibration](datasets/02-imu-wake-calibration) | Raw XYZ traces captured a near-zero-g first unmasked wake sample and sustained stationary bias with the original driver. Register masking, stale-output drainage and shield-specific calibration were verified on hardware. Five confirmed orientations informed the fit; the right-face attempts were excluded. The corrected setup passed ten stationary post-wake windows. |
+| [03 Calibrated repeat](datasets/03-calibrated-repeat) | The seven original scenarios were repeated with the calibrated IMU at the original thresholds. Its 35 labeled windows are the input to the retrospective threshold comparison. The 5,000-tick production timing run measured the complete active phase and sleep separately. |
+| [04 Final thresholds](datasets/04-final-thresholds) | Retrospective reclassification of the calibrated repeat plus an independent 35-window post-wake validation at the final thresholds. The independent series comprises 20 stationary, 10 gentle-motion and five impact windows. It provides the final confusion matrices and execution-cycle measurements. |
+| [05 Sleep duration](datasets/05-sleep-duration) | Twenty post-wake stationary windows per delay compared 5,000, 4,000, 3,000 and 2,000 ticks. The logs include phase times, sample counts, IMU mode and tickless-idle evidence. The follow-up regression and production cadence verify the selected 4,000-tick setting. |
+| [06 Wake crossover](datasets/06-wake-crossover) | A single-boot 4–3–2–4 second crossover in a fixed orientation, five windows per setting, plus five full power-off starts. Raw XYZ, sample timestamps and register readbacks distinguish early-sample excursions from sustained bias. The original duration sweep saved only peak and RMS metrics, so its per-axis trajectory and orientation cannot be reconstructed. |
 
-The build helper exports tracked source from HEAD into ignored build directories
-and adds markers there. The Release configuration uses the repository's compiler
-flags. The acquisition and processing object files matched the production build
-byte for byte. The interactive wrapper controls the start over UART and leaves
-the sensors running between windows. The sleep build keeps production sensor
-power-down, the 5,000-tick delay, and the restart path, with UART phase markers.
-The exact original Release image is restored afterward. Its unmodified UART
-output provides an additional acquisition-to-acquisition timing check.
+For example, to extract the final-threshold evidence into a separate directory:
 
-`validation.command` starts or resumes the physical series. `sleep.command` runs
-the separate sleep protocol and restores the original image. The first sleep
-stage observes repeated restarts with the box still. Two operator-confirmed
-movement challenges compare a brief event fully inside sleep with a brief
-event inside acquisition. The sleep-phase event has no sensor window and
-is outside the detection-accuracy denominator.
+```sh
+mkdir -p /tmp/smartbox-evidence
+tar -xzf datasets/04-final-thresholds/evidence.tar.gz -C /tmp/smartbox-evidence
+```
 
-The session directory under `runs/` contains `attempts.csv`, stage CSVs,
-byte-for-byte UART files and timestamped JSONL sidecars. The JSONL clock is
-the host receive time, so USB buffering can cause several lines to share a
-timestamp. Firmware durations use the RTOS tick. The production image emits
-an acquisition-completion line and the production host period uses those
-consecutive lines. The report script reads the saved CSVs and can be rerun
-while the session is in progress.
+Run this example from `validation_smartbox/`. In the archives, numeric decisions are paired with independently confirmed operator labels where applicable. A tap is labeled both motion and impact. Retrospective and independent results have separate CSVs.
 
-The build depends on the original Release CMake build and its cached CMSIS-DSP
-checkout. The Terminal launchers use the lab Mac's ST-LINK virtual COM port,
-Python and CubeCLT paths. The three generated images and run files are ignored
-by Git and remain available on disk.
+The Python and Terminal launchers record the original experimental workflows. Their local serial ports, paths, duration variants and source anchors reflect the firmware revisions used for each run. The frozen application build uses the repository's top-level Release preset.
+
+See the [numerical reference](numerical-reference.md) for the final results and assumptions.

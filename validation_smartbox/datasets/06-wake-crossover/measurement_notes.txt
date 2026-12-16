@@ -1,0 +1,30 @@
+Historical data comes from ../sleep-optimization-2026-12-16. Its UART
+contains truncated whole-mg peak and block RMS, but no individual XYZ
+samples. Orientation and sample timing cannot be reconstructed for that
+sweep. It used one flash per setting. The initial windows followed a
+programmer reset, which does not by itself prove complete sensor power loss.
+
+The historical lower bound on samples above 10 mg in the maximum-RMS
+block uses the inequality 30*RMS^2 <= k*peak^2 + (30-k)*10^2, where k is
+the number of deviations over 10 mg. The bound uses conservative
+endpoints for the UART truncation. It does not attribute sample order.
+
+The new Release crossover uses a single boot and 4/3/2/4 second sleep
+delays, five post-wake windows per phase. A separate flash-reset first
+window is recorded as context. The original sensor startup and processing
+path ran with temporary raw capture, timing and register readbacks. The
+batch UART output occurs after all 21 windows. The cold image buffers the
+first acquisition before it waits for the UART to enumerate. Each
+physical power-cycle trial has an observed USB disconnect/reconnect and
+an operator confirmation of sensor power removal. Sample time is relative
+to completion of startup or restart calls, not to the instant sensor
+power or output data rate was switched on.
+
+The host converts signed counts to mg at 8192 counts/g. Signed magnitude
+bias is magnitude minus 1 g, and peak and RMS use absolute deviations.
+The 30-sample RMS blocks correspond to the existing classifier.
+XYZ angles use the mean gravity vector, so changes include DC output
+bias as well as any real change in sensor angle. Register status at
+0x1e is live; compare configuration registers separately. The temperature
+channel is an on-die proxy rather than a measurement of other components
+or supply voltage.

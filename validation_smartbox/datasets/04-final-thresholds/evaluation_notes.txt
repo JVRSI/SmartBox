@@ -1,0 +1,29 @@
+Retrospective data comes from the previous 35-window calibrated series
+in ../calibrated-repeat-2026-12-16. Each original UART record contains only
+truncated whole-mg metrics. Its original decisions are exact. Individual
+samples and unrounded metrics for those 35 windows were not retained.
+
+For A, the maximum deviation next to 0.015 g comes from subtracting 1 g
+from a binary32 magnitude. The nearby deviations lie on the 2^-24 g grid;
+the largest grid point at or below the new threshold still logs as 14 mg.
+A 15 mg peak therefore satisfies the strict greater-than comparison.
+For B, both threshold equality and larger values can log as 10 mg. Four
+motion-positive windows have this logged value. Their results are bounded
+without imputing readings. Impact and light decisions are reused as logged.
+
+The independent run uses the current Release production sampling and sleep
+path, with diagnostic UART markers and raw IMU output. The terminal obtains
+box state, motion and impact labels from operator confirmation. A tap
+counts as both physical motion and impact. Stationary batches use four
+different supported orientations. Each counted window follows a matched
+sleep and restart. Both old and new motion decisions were recorded on
+the same new samples. The old comparisons are exact comparisons on the
+on-device processing results, outside the profiled calls, so the cycle
+counts are for the current production thresholds.
+
+Per-window processing time uses 80 MHz. Processing energy uses the
+previously specified 40 mW active power assumption. The trace UART dump
+adds time outside the profiled processing calls. The period on the exact
+production image is measured separately via completion-to-completion UART
+timestamps. The production build uses the current working-tree sources,
+including the operator's existing LED and UART changes.

@@ -1,0 +1,7 @@
+window,scenario,after_wake,sleep_ms,imu_count,light_count,detected_open,a_motion,a_impact,b_motion,b_impact,peak_mg,a_peak_mg,b_peak_mg,max_block_rms_mg,a_cycles,b_cycles,acquisition_ms,action_confirmed,start_utc,start_since_wake_ms,offset_step
+1,offset_probe,0,,60,10,0,0,0,0,0,23,23,23,18,6242,6996,976,,2026-12-16T10:04:27.899+00:00,,
+2,offset_probe,1,5000,60,10,0,0,0,0,0,20,20,20,16,6242,6996,972,,2026-12-16T10:04:34.053+00:00,30.963,0
+3,offset_probe,1,5000,60,10,0,0,0,0,0,6,6,6,2,6242,6996,971,,2026-12-16T10:04:40.204+00:00,31.974,1
+4,offset_probe,1,5000,60,10,0,0,0,0,0,14,14,14,10,6242,6996,971,,2026-12-16T10:04:46.355+00:00,31.943,2
+5,offset_probe,1,5000,60,10,0,1,0,1,0,47,47,47,42,6544,7002,971,,2026-12-16T10:04:52.506+00:00,31.012,3
+6,offset_probe,1,5000,60,10,0,1,0,1,0,31,31,31,27,6524,7002,971,,2026-12-16T10:04:58.658+00:00,31.984,4

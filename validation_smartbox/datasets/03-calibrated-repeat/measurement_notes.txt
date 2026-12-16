@@ -1,0 +1,23 @@
+Classifications use the operator-confirmed labels in attempts.csv.
+Every valid acquisition has 60 IMU samples and 10 light samples. A tap
+counts as both motion and impact. The controlled series uses the same
+interactive workflow as the original validation and leaves the calibrated
+sensors running between manually triggered windows.
+
+Phase timing uses the production Release path with RTOS timestamps kept
+in RAM across 12 complete wake-to-wake cycles. The timing UART batch is
+emitted after the recorded cycles. Active time starts after the sleep
+delay and HAL tick resume, before sensor restart. It includes sensor
+restart, settling, acquisition, processing, actuation, original UART
+output and sensor power-down. Sleep ends after HAL tick resume.
+The cold-start cycle is excluded from the phase measurements. The host
+uses consecutive production acquisition-success messages as period
+markers. The host-scaled estimates multiply the nominal RTOS durations by
+the ratio of median host period to median RTOS period from the timing copy.
+The exact, restored Release ELF is checked separately.
+
+Use the active and sleep durations as inputs with the respective power
+assumptions or measurements. Energy in mJ equals power in mW multiplied by
+time in seconds. The exports use the earlier 40 mW active-power assumption
+and give the sleep-energy coefficient per mW of sleep power.
+The processing times use the configured 80 MHz CPU frequency.

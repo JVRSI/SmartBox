@@ -1,0 +1,6 @@
+dataset,metric,windows,minimum,median,maximum
+post_wake_trace,sleep_ticks,35,5000.0,5000.0,5000.0
+post_wake_trace,host_sleep_ms,35,4976.094,4980.013,4982.101
+post_wake_trace,host_wake_to_start_ms,35,29.525,30.932,31.066
+post_wake_trace,acquisition_ms,35,970.0,971.0,972.0
+production_after_restore,host_period_ms,5,5987.687,5988.156,5988.933

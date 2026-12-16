@@ -1,0 +1,44 @@
+[
+  {
+    "id": "01-original-validation",
+    "original_local_directory": "runs/hardware-2026-12-16",
+    "archive": "01-original-validation/evidence.tar.gz",
+    "files": 87,
+    "sha256": "ca5ad4e6febb69afb3eb251968054bd0686a0303515dce1a94aded78a3dcf8aa"
+  },
+  {
+    "id": "02-imu-wake-calibration",
+    "original_local_directory": "imu_wake/runs/2026-12-16",
+    "archive": "02-imu-wake-calibration/evidence.tar.gz",
+    "files": 130,
+    "sha256": "ac8a7e22bc7f51754aa99e9af47cd5f832edafecd3b01d76f81dfb312f1c5f79"
+  },
+  {
+    "id": "03-calibrated-repeat",
+    "original_local_directory": "runs/calibrated-repeat-2026-12-16",
+    "archive": "03-calibrated-repeat/evidence.tar.gz",
+    "files": 90,
+    "sha256": "35f418fa0642e5fb27b9dd0484a1eac6c3552b927cdb7c69a5bcd98b192cb884"
+  },
+  {
+    "id": "04-final-thresholds",
+    "original_local_directory": "runs/final-threshold-2026-12-16",
+    "archive": "04-final-thresholds/evidence.tar.gz",
+    "files": 75,
+    "sha256": "e5941aa44a2c35a1ceb500f602302fbf1f2eddbdbc05180f2ecb79af579aa8be"
+  },
+  {
+    "id": "05-sleep-duration",
+    "original_local_directory": "runs/sleep-optimization-2026-12-16",
+    "archive": "05-sleep-duration/evidence.tar.gz",
+    "files": 51,
+    "sha256": "685d593494e5db660e73fda1a461d1ac21cc4f56791cb3b2c9ae018d66b52822"
+  },
+  {
+    "id": "06-wake-crossover",
+    "original_local_directory": "runs/wake-crossover-2026-12-16",
+    "archive": "06-wake-crossover/evidence.tar.gz",
+    "files": 50,
+    "sha256": "83775e1c270b70a89596bf28dc55ba93ca31a4f18d21bc88861be232e9c5a1bc"
+  }
+]

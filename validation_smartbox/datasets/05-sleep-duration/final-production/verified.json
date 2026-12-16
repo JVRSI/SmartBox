@@ -1,0 +1,9 @@
+{
+  "sleep_ticks": 4000,
+  "production_cycles": 5,
+  "complete_acquisitions": 5,
+  "host_period_ms_min": 4991.081,
+  "host_period_ms_median": 4992.006,
+  "host_period_ms_max": 4992.032,
+  "elf_sha256": "50205cc7c3d8a28589e9186658537bdee0913170607081a5e1e378153cfcb100"
+}

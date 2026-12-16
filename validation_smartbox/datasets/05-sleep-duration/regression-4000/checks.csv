@@ -1,0 +1,5 @@
+attempt,test,gt_open,gt_motion,gt_impact,confirmed,status,detected_open,imu_count,light_count,acquisition_status,a_motion,b_motion,a_impact,b_impact,a_cycles,b_cycles
+1,closed_motion,0,1,0,1,pass,0,60,10,0,1,1,0,0,6380,6995
+2,closed_tap,0,1,1,1,classification_mismatch,0,60,10,0,1,1,0,0,6360,7001
+3,open_tap,1,1,1,1,pass,1,60,10,0,1,1,1,1,6345,6995
+4,closed_again,0,0,0,1,pass,0,60,10,0,0,0,0,0,6242,6995

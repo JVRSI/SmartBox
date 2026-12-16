@@ -1,0 +1,6 @@
+window,scenario,after_wake,sleep_ms,imu_count,light_count,detected_open,a_motion,a_impact,b_motion,b_impact,peak_mg,a_peak_mg,b_peak_mg,max_block_rms_mg,a_cycles,b_cycles,acquisition_ms,action_confirmed,start_utc,start_since_wake_ms,offset_step
+1,fixed_first_drdy,0,,60,10,0,0,0,0,0,12,12,12,9,6237,7003,976,,2026-12-16T10:05:47.790+00:00,,
+2,fixed_first_drdy,0,,60,10,0,0,0,0,0,8,8,8,7,6237,7003,957,,2026-12-16T10:05:48.941+00:00,,
+3,fixed_first_drdy,0,,60,10,0,0,0,0,0,9,9,9,7,6237,7003,958,,2026-12-16T10:05:50.066+00:00,,
+4,fixed_first_drdy,0,,60,10,0,0,0,0,0,9,9,9,7,6237,7003,958,,2026-12-16T10:05:51.184+00:00,,
+5,fixed_first_drdy,1,5000,60,10,0,0,0,0,0,9,9,9,6,6237,7003,1001,,2026-12-16T10:05:57.290+00:00,1.004,

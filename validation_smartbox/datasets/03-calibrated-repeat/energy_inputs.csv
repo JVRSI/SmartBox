@@ -1,0 +1,20 @@
+dataset,quantity,unit,cycles,min,median,max
+production_timing_copy,active_ms,ms,12,1014.0,1014.0,1016.0
+production_timing_copy,sleep_ms,ms,12,5000.0,5000.0,5000.0
+production_timing_copy,period_ms,ms,12,6014.0,6014.0,6016.0
+production_timing_copy,duty_pct,%,12,16.86065846358497,16.86065846358497,16.888297872340424
+production_timing_copy,active_energy_mJ_at_40_mW,mJ,12,40.56,40.56,40.64
+production_timing_copy,sleep_s,mJ per mW of sleep power,12,5.0,5.0,5.0
+production_timing_copy,active_average_mW_at_40_mW,mW,12,6.744263385433987,6.744263385433987,6.755319148936169
+production_timing_copy,sleep_fraction,fraction,12,0.8311170212765957,0.8313934153641503,0.8313934153641503
+production_timing_host_scaled,active_ms,ms,12,1010.2183439901864,1010.2183439901864,1012.2108851025931
+production_timing_host_scaled,sleep_ms,ms,12,4981.352781016699,4981.352781016699,4981.352781016699
+production_timing_host_scaled,period_ms,ms,12,5991.571125006885,5991.571125006885,5993.563666119292
+production_timing_host_scaled,duty_pct,%,12,16.86065846358497,16.86065846358497,16.888297872340424
+production_timing_host_scaled,active_energy_mJ_at_40_mW,mJ,12,40.40873375960746,40.40873375960746,40.488435404103726
+production_timing_host_scaled,sleep_s,mJ per mW of sleep power,12,4.981352781016699,4.981352781016699,4.981352781016699
+production_timing_host_scaled,active_average_mW_at_40_mW,mW,12,6.744263385433987,6.744263385433987,6.755319148936169
+production_timing_host_scaled,sleep_fraction,fraction,12,0.8311170212765957,0.8313934153641503,0.8313934153641503
+production_timing_host_scaled,host_to_tick_ratio,ratio,12,0.9962705562033397,0.9962705562033397,0.9962705562033397
+timed_copy_host,host_period_ms,ms,12,5990.980832997593,5991.571125006885,5992.9745420085965
+restored_production_host,host_period_ms,ms,8,5988.968,5991.006,5991.15

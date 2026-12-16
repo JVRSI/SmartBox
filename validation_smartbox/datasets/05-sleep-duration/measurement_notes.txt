@@ -1,0 +1,27 @@
+Four stationary runs use Release builds from the same production sources
+with only the configured sleep duration and temporary instrumentation
+differing. Each firmware times 20 cycles in RAM before transferring
+diagnostic records. The cold-start cycle is excluded from phase statistics.
+The comparison preserves the firmware RTOS counts and separate host
+completion timestamps. Active and sleep durations in seconds are scaled
+by the median host period divided by the median nominal RTOS period for
+each run. Resolution of the phase split is one RTOS tick.
+
+Active time runs from HAL tick resume through sensor restart, settling,
+acquisition, processing, actuation, normal UART output and sensor
+power-down. Diagnostic IMU mode-register reads add a small bus transaction
+at each state, and only the sleep/step counters are sampled around the
+delay. No timing batch UART is sent during the 20 measured cycles.
+
+The IMU ODR field was checked for power-down (0) and 60 Hz after restart
+(5). BH1750 power-down and restart command acknowledgments are required
+by the production error paths, and 10 light samples per complete
+window verify successful acquisition after restart. The optional IMU
+interrupt counter records edges during each sleep interval. FreeRTOS
+tickless counts are measured inside the port after its low-power path,
+at vTaskStepTick, and show the ticks actually stepped by the port.
+
+Energy and power are estimates from the supplied 40 mW active and 0.015 mW
+sleep assumptions. Energy in mJ is power in mW multiplied by seconds.
+Average power is total cycle energy divided by cycle period. Duty cycle
+is active duration divided by cycle period. Power draw was not measured.

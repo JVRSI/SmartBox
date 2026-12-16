@@ -1,0 +1,9 @@
+dataset,scope,decision,setting,bound,windows,tp,fp,tn,fn,accuracy_pct,sensitivity_pct,specificity_pct
+retrospective,all,a_motion,old,exact_logged,35,17,0,10,8,77.14285714285714,68.0,100.0
+retrospective,all,a_motion,new,determined_from_logged_metrics,35,24,0,10,1,97.14285714285714,96.0,100.0
+retrospective,all,a_impact,same,exact_logged,35,9,0,25,1,97.14285714285714,90.0,100.0
+retrospective,all,b_motion,old,exact_logged,35,10,0,10,15,57.142857142857146,40.0,100.0
+retrospective,all,b_motion,new,all_ambiguous_negative,35,16,0,10,9,74.28571428571429,64.0,100.0
+retrospective,all,b_motion,new,all_ambiguous_positive,35,20,0,10,5,85.71428571428571,80.0,100.0
+retrospective,all,b_impact,same,exact_logged,35,9,0,25,1,97.14285714285714,90.0,100.0
+retrospective,all,box_open,same,exact_logged,35,15,0,20,0,100.0,100.0,100.0
