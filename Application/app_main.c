@@ -10,6 +10,10 @@
 
 #include <stdio.h>
 
+#define INITIAL_SETTLING_TICKS 25U
+#define SLEEP_DURATION_TICKS   5000U
+#define WAKE_SETTLING_TICKS    30U
+
 #define IMU_WHO_AM_I_REGISTER 0x0F
 #define IMU_EXPECTED_ID       0x71
 
@@ -72,7 +76,7 @@ void app_main(void) {
     return;
   }
 
-  osDelay(25);
+  osDelay(INITIAL_SETTLING_TICKS);
 
   profiling_init();
   bool box_open = false;
@@ -119,20 +123,26 @@ void app_main(void) {
       printf("Acquisition incomplete\r\n");
     }
 
-    if (imu_power_down() != HAL_OK || ls_power_down() != HAL_OK) {
-      printf("Sensor power down failed\r\n");
-      return;
+    HAL_StatusTypeDef imu_status = imu_power_down();
+    HAL_StatusTypeDef ls_status = ls_power_down();
+
+    if (imu_status != HAL_OK || ls_status != HAL_OK) {
+        printf("Sensor power down failed\r\n");
+        return;
     }
 
     HAL_SuspendTick();
-    osDelay(5000);
+    osDelay(SLEEP_DURATION_TICKS);
     HAL_ResumeTick();
 
-    if (imu_wake_up() != HAL_OK || ls_init() != HAL_OK) {
-      printf("Sensor restart failed\r\n");
-      return;
+    imu_status = imu_wake_up();
+    ls_status = ls_init();
+
+    if (imu_status != HAL_OK || ls_status != HAL_OK) {
+        printf("Sensor restart failed\r\n");
+        return;
     }
 
-    osDelay(30);
+    osDelay(WAKE_SETTLING_TICKS);
   }
 }
